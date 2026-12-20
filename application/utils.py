@@ -229,7 +229,7 @@ def sanitize_user_path_segment(user_id: str | None) -> str | None:
         logger.warning("Refusing oversized user_id as S3 path segment")
         return None
     segment = (
-        raw.replace("/", "_").replace("\\", "_").replace("..", "_")
+        raw.replace("/", "_").replace("\\", "_").replace("..", "_").lower()
     )
     return segment or None
 
@@ -483,10 +483,8 @@ def _sanitize_s3_user_segment(user_id: str | None) -> str | None:
     if not user_id:
         return None
     segment = str(user_id).strip()
-    if "@" in segment:
-        segment = segment.split("@", 1)[0].strip()
     segment = (
-        segment.replace("/", "_").replace("\", "_").replace("..", "_")
+        segment.replace("/", "_").replace("\\", "_").replace("..", "_")
     )
     return segment or None
 
